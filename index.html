@@ -15,7 +15,13 @@
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:13px}.choice{border:1px solid var(--line);border-radius:17px;background:#fff;text-align:left;padding:20px;cursor:pointer;min-height:155px;transition:.15s;color:var(--ink)}.choice:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 8px 20px #163d2810}.choice .symbol{font-size:25px}.choice strong{display:block;color:var(--green);font-size:17px;margin:12px 0 5px}.choice span:last-child{font-size:12px;color:var(--muted);line-height:1.45}
 .view{display:none}.view.active{display:block}.toolbar{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.status{font-size:10px;font-weight:900;letter-spacing:.12em;color:var(--green);background:#edf5df;padding:8px 11px;border-radius:99px}
 select,input,button{font:inherit}select,input{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink);min-width:0}
-.scoregrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side{border:1px solid var(--line);border-radius:16px;padding:15px 13px;text-align:center;min-width:0}.side.active-side{border-color:#a6c66a;background:#fbfdf6}.playername{width:100%;text-align:center;font-weight:800;font-size:15px}.bigscore{font-size:clamp(64px,15vw,105px);font-weight:900;letter-spacing:-.07em;line-height:1.15;color:var(--green);font-variant-numeric:tabular-nums;margin:14px 0}.score-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.add,.minus{border:0;border-radius:11px;padding:12px 5px;font-weight:850;cursor:pointer}.add{background:var(--green);color:white}.add:hover{background:var(--green2)}.minus{background:#eef1eb;color:var(--green)}
+.scoregrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side{border:1px solid var(--line);border-radius:16px;padding:15px 13px;text-align:center;min-width:0}.side.active-side{border-color:#a6c66a;background:#fbfdf6}.playername{width:100%;text-align:center;font-weight:800;font-size:15px}.bigscore{font-size:clamp(64px,15vw,105px);font-weight:900;letter-spacing:-.07em;line-height:1.15;color:var(--green);font-variant-numeric:tabular-nums;margin:14px 0}
+.scorecard{perspective:700px;transform-style:preserve-3d;border-radius:14px;margin:14px 0;overflow:hidden}
+.scorecard .bigscore{margin:0;padding:12px 0 15px;transform-origin:50% 0;backface-visibility:hidden}
+.scorecard.flip .bigscore{animation:scoreFold .58s cubic-bezier(.2,.75,.25,1)}
+@keyframes scoreFold{0%{transform:rotateX(0deg);opacity:1}38%{transform:rotateX(-72deg);opacity:.35}58%{transform:rotateX(28deg);opacity:.65}100%{transform:rotateX(0deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.scorecard.flip .bigscore{animation:none}}
+.score-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.add,.minus{border:0;border-radius:11px;padding:12px 5px;font-weight:850;cursor:pointer}.add{background:var(--green);color:white}.add:hover{background:var(--green2)}.minus{background:#eef1eb;color:var(--green)}
 .scorehead,.playerrow{display:grid;grid-template-columns:minmax(0,1fr) 54px 54px 68px;gap:7px;align-items:center}.scorehead{color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.1em;padding:0 8px 9px}.playerrow{padding:13px 8px;border-top:1px solid var(--line)}.namefield{width:100%;font-weight:800}.stat{text-align:center;font-size:21px;font-weight:850;font-variant-numeric:tabular-nums}.tennispoints{background:var(--green);color:white;border-radius:11px;padding:9px 3px;text-align:center;font-size:21px;font-weight:900}
 .format-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:19px}.pointbtn{background:var(--green);color:white;border:0;border-radius:13px;padding:15px 9px;font-weight:850;font-size:14px;cursor:pointer}.pointbtn:hover{background:var(--green2)}button:disabled{opacity:.38;cursor:not-allowed}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.small{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 12px;border-radius:10px;font-weight:750;font-size:12px;cursor:pointer}.small.danger{color:#a13c32}.settings{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.settings label{font-size:12px;color:var(--muted);font-weight:750}.settings select{padding:8px}.winner{margin-top:15px;text-align:center;background:#f0f6df;border-radius:13px;padding:14px;color:var(--green);font-weight:900}
@@ -44,8 +50,8 @@ footer{margin-top:auto;padding-top:28px;text-align:center;color:#879188;font-siz
   <div class="panel">
    <div class="toolbar"><span class="status">● SIMPLE SCOREBOARD</span><span class="eyebrow">TENNIS POINTS · NO GAMES OR SETS</span></div>
    <div class="scoregrid">
-    <div class="side"><input class="playername" id="simpleName0" value="Player 1" aria-label="Player 1 name"><div class="bigscore" id="simpleScore0">0</div><div class="score-actions"><button class="add" id="simpleAdd0">＋ Point</button><button class="minus" id="simpleMinus0">− Undo</button></div></div>
-    <div class="side"><input class="playername" id="simpleName1" value="Player 2" aria-label="Player 2 name"><div class="bigscore" id="simpleScore1">0</div><div class="score-actions"><button class="add" id="simpleAdd1">＋ Point</button><button class="minus" id="simpleMinus1">− Undo</button></div></div>
+    <div class="side"><input class="playername" id="simpleName0" value="Player 1" aria-label="Player 1 name"><div class="scorecard" id="simpleCard0"><div class="bigscore" id="simpleScore0">0</div></div><div class="score-actions"><button class="add" id="simpleAdd0">＋ Point</button><button class="minus" id="simpleMinus0">− Undo</button></div></div>
+    <div class="side"><input class="playername" id="simpleName1" value="Player 2" aria-label="Player 2 name"><div class="scorecard" id="simpleCard1"><div class="bigscore" id="simpleScore1">0</div></div><div class="score-actions"><button class="add" id="simpleAdd1">＋ Point</button><button class="minus" id="simpleMinus1">− Undo</button></div></div>
    </div>
    <div id="pointMessage" class="winner" hidden></div><div class="controls"><button class="small danger" id="simpleReset">Reset points</button><button class="small" id="simpleShare">↗ Share</button></div>
    <p class="note">Current-game points only: 0 → 15 → 30 → 40 → deuce → advantage. When a player wins the game, points reset to 0–0. No game or set totals are tracked. Edit the names for singles or doubles.</p>
@@ -66,18 +72,38 @@ footer{margin-top:auto;padding-top:28px;text-align:center;color:#879188;font-siz
    <p class="note">Standard tennis scoring: 0–15–30–40, deuce and advantage. Sets are won at 6 games with a 2-game lead. Tiebreak at 6–6 when enabled.</p>
   </div>
  </section>
- <footer>CREATED BY <strong>RUSSKIYMALCHIK</strong></footer>
+ <footer>CREATED BY <strong>[YOUR NAME]</strong></footer>
 </main>
 <script>
 (()=>{
  const $=id=>document.getElementById(id);
+ // Update the visitor's local clock every second.
+ function updateClock(){
+  const now = new Date();
+  $('liveClock').textContent = new Intl.DateTimeFormat(undefined, {
+   hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  }).format(now);
+ }
+ updateClock();
+ setInterval(updateClock, 1000);
  function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
  $('openSimple').onclick=()=>show('simple');$('openFormat').onclick=()=>show('formatView');document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));
  // Points-only tennis scoring: no games or sets are accumulated.
  let simple=[0,0], simpleHistory=[], simpleGameMessage='';
  const pointLabel=n=>['0','15','30','40','AD'][n]??'0';
- function renderSimple(){
-  for(let i=0;i<2;i++)$('simpleScore'+i).textContent=pointLabel(simple[i]);
+ function renderSimple(animate=true){
+  for(let i=0;i<2;i++){
+   const scoreEl=$('simpleScore'+i), card=$('simpleCard'+i), next=pointLabel(simple[i]);
+   const changed=scoreEl.textContent!==next;
+   scoreEl.textContent=next;
+   if(animate&&changed){
+    card.classList.remove('flip');
+    // Force a reflow so consecutive points replay the folding animation.
+    void card.offsetWidth;
+    card.classList.add('flip');
+    card.addEventListener('animationend',()=>card.classList.remove('flip'),{once:true});
+   }
+  }
   $('pointMessage').hidden=!simpleGameMessage;
   $('pointMessage').textContent=simpleGameMessage;
   for(let i=0;i<2;i++)$('simpleMinus'+i).disabled=!simpleHistory.length;
